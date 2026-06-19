@@ -14,9 +14,9 @@ public class User : BaseEntity
     public required UserRole Role { get; set; }
     public bool IsActive { get; set; } = true;
     public CitizenProfile? CitizenProfile { get; set; }
+    public Responder? Responder { get; set; } 
     public ICollection<Notification> Notifications { get; set; } = new HashSet<Notification>();
     public ICollection<IncidentLog> IncidentLogs { get; set; } = new HashSet<IncidentLog>();
-    public ICollection<Responder> Responders { get; set; } = new HashSet<Responder>();
     public ICollection<TransferRequest> TransferRequests { get; set; } = new HashSet<TransferRequest>();
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new HashSet<RefreshToken>();
 }

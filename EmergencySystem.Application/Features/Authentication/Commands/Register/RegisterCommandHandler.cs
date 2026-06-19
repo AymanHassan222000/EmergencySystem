@@ -1,7 +1,6 @@
 ﻿using EmergencySystem.Application.DTOs;
 using EmergencySystem.Application.DTOs.Authentication;
 using EmergencySystem.Application.Interfaces;
-using EmergencySystem.Domain.Entities;
 using Mapster;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -30,7 +29,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Response<
     {
         _logger.LogInformation("Handling {CommandName} for user {UserName}", nameof(RegisterCommand), request.UserName);
 
-        var user = request.Adapt<User>();
+        var user = request.Adapt<Domain.Entities.User>();
         user.PasswordHash = _hashingService.Hash(request.Password);
 
         await _userRepo.AddAsync(user);

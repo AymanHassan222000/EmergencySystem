@@ -5,11 +5,10 @@ namespace EmergencySystem.Domain.Entities;
 public class Responder : BaseEntity
 {
     public required string BadgeNumber { get; set; }
-    public required string Specialization { get; set; }
     public required ResponderStatus Status { get; set; }
-    public required double CurrentLatitude { get; set; }
-    public required double CurrentLongitude { get; set; }
-    public DateTime LocationUpdatedAt { get; set; }
+    public double? CurrentLatitude { get; set; }
+    public double? CurrentLongitude { get; set; }
+    public DateTime? LocationUpdatedAt { get; set; }
 
     public Guid UserId { get; set; }
     public User? User { get; set; }

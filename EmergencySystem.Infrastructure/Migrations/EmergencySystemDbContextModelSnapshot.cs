@@ -496,22 +496,17 @@ namespace EmergencySystem.Infrastructure.Migrations
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<double>("CurrentLatitude")
+                    b.Property<double?>("CurrentLatitude")
                         .HasColumnType("float");
 
-                    b.Property<double>("CurrentLongitude")
+                    b.Property<double?>("CurrentLongitude")
                         .HasColumnType("float");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<DateTime>("LocationUpdatedAt")
+                    b.Property<DateTime?>("LocationUpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("Specialization")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -527,7 +522,8 @@ namespace EmergencySystem.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Responder");
                 });
@@ -652,9 +648,6 @@ namespace EmergencySystem.Infrastructure.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<Guid>("ResponderId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -668,8 +661,6 @@ namespace EmergencySystem.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ResponderId");
 
                     b.ToTable("Vehicle");
                 });
@@ -834,8 +825,8 @@ namespace EmergencySystem.Infrastructure.Migrations
             modelBuilder.Entity("EmergencySystem.Domain.Entities.Responder", b =>
                 {
                     b.HasOne("EmergencySystem.Domain.Entities.User", "User")
-                        .WithMany("Responders")
-                        .HasForeignKey("UserId")
+                        .WithOne("Responder")
+                        .HasForeignKey("EmergencySystem.Domain.Entities.Responder", "UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -867,17 +858,6 @@ namespace EmergencySystem.Infrastructure.Migrations
                     b.Navigation("Incident");
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("EmergencySystem.Domain.Entities.Vehicle", b =>
-                {
-                    b.HasOne("EmergencySystem.Domain.Entities.Responder", "Responder")
-                        .WithMany()
-                        .HasForeignKey("ResponderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Responder");
                 });
 
             modelBuilder.Entity("EmergencySystem.Domain.Entities.VehicleAssignment", b =>
@@ -939,7 +919,7 @@ namespace EmergencySystem.Infrastructure.Migrations
 
                     b.Navigation("RefreshTokens");
 
-                    b.Navigation("Responders");
+                    b.Navigation("Responder");
 
                     b.Navigation("TransferRequests");
                 });

@@ -20,6 +20,10 @@ public static class ApplicationDependencyInjection
         // Register the ValidationBehavior as a pipeline behavior for MediatR
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
+        // Register the LoggingBehavior
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
+
+
         TypeAdapterConfig.GlobalSettings.Scan(typeof(ApplicationDependencyInjection).Assembly);
 
         return services;
